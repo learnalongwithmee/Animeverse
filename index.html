@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AnimeVerse — a modern anime collection. Discover trending series, browse by genre, and find your next obsession.">
+  <title>AnimeVerse | Discover Your Next Anime Obsession</title>
+
+  <!-- Fonts: Syne (display) + Inter (body). Loaded from Google Fonts with system fallbacks in CSS. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Favicon (inline SVG — no extra image file needed) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>⛩️</text></svg>">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">Anime<span>Verse</span></a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#trending">Trending</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#featured">Featured</a></li>
+        <li><a href="#collection">Collection</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search anime..." aria-label="Search anime">
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="home">
+    <!-- Decorative animated background -->
+    <div class="orb orb-1" aria-hidden="true"></div>
+    <div class="orb orb-2" aria-hidden="true"></div>
+    <div class="orb orb-3" aria-hidden="true"></div>
+    <div class="hero-grid-overlay" aria-hidden="true"></div>
+
+    <div class="container hero-content">
+      <span class="hero-badge">✦ Curated anime, updated every season</span>
+      <h1 class="hero-title">Discover Your Next<br><span class="gradient-text">Anime Obsession</span></h1>
+      <p class="hero-subtitle">
+        Explore legendary classics and this season's biggest hits.
+        Search, filter and build your ultimate watchlist — all in one place.
+      </p>
+      <div class="hero-buttons">
+        <a href="#collection" class="btn btn-primary">Explore Collection</a>
+        <a href="#trending" class="btn btn-ghost">🔥 What's Trending</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <h3 id="statTitles">0</h3>
+          <p>Curated Titles</p>
+        </div>
+        <div class="stat">
+          <h3 id="statGenres">0</h3>
+          <p>Genres</p>
+        </div>
+        <div class="stat">
+          <h3>4.9★</h3>
+          <p>Community Rating</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= TRENDING ================= -->
+    <section class="section" id="trending">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Top 5 this week</p>
+          <h2 class="section-title">Trending <span class="gradient-text">Now</span></h2>
+        </div>
+        <div class="trending-row" id="trendingRow">
+          <!-- Trending cards rendered by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CATEGORIES ================= -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Find your vibe</p>
+          <h2 class="section-title">Browse by <span class="gradient-text">Category</span></h2>
+        </div>
+        <div class="category-grid" id="categoryGrid">
+          <!-- Category cards rendered by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURED ================= -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Editor's pick</p>
+          <h2 class="section-title">Featured <span class="gradient-text">Anime</span></h2>
+        </div>
+        <div class="featured-card reveal" id="featuredCard">
+          <!-- Featured spotlight rendered by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COLLECTION ================= -->
+    <section class="section" id="collection">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">The full library</p>
+          <h2 class="section-title">Anime <span class="gradient-text">Collection</span></h2>
+        </div>
+
+        <div class="filter-bar reveal" id="filterBar">
+          <!-- Genre filter pills rendered by js/app.js -->
+        </div>
+
+        <p class="results-count" id="resultsCount" aria-live="polite"></p>
+
+        <div class="anime-grid" id="animeGrid">
+          <!-- Anime cards rendered by js/app.js -->
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <span class="empty-emoji">😿</span>
+          <h3>No anime found</h3>
+          <p>Try a different search term or category.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="logo">Anime<span>Verse</span></a>
+          <p>Your gateway to the anime multiverse. Built with ❤️ — and a whole lot of DevOps — for otakus everywhere.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="#trending">Trending</a>
+          <a href="#categories">Categories</a>
+          <a href="#featured">Featured</a>
+          <a href="#collection">Collection</a>
+        </div>
+        <div class="footer-col">
+          <h4>Top Genres</h4>
+          <a href="#collection">Action</a>
+          <a href="#collection">Fantasy</a>
+          <a href="#collection">Adventure</a>
+          <a href="#collection">Sci-Fi</a>
+        </div>
+        <div class="footer-col">
+          <h4>Community</h4>
+          <a href="#">YouTube</a>
+          <a href="#">Discord</a>
+          <a href="#">Twitter / X</a>
+          <a href="#">GitHub</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> AnimeVerse. All anime titles belong to their respective creators.</p>
+        <p class="footer-tag">Episode 1 of the DevOps journey 🚀</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts: data first, then app logic (app.js depends on animeData) -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
